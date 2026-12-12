@@ -12,7 +12,7 @@ Si la réponse n'est pas dans les extraits, dis que tu ne sais pas."""
 
 def repondre(quest, morceaux,vecteurs) : 
     list_proches = chercher(quest,morceaux,vecteurs,k=3) 
-    new_l = [p for p in list_proches if p[0] >=0.4] #laisser seuelement ceux qui ont au dessus de seuil 
+    new_l = [p for p in list_proches if p[0] >=seuil] #laisser seuelement ceux qui ont au dessus de seuil 
     
     if not new_l : 
         return "Je ne trouve pas cette information dans nos documents.", []

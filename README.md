@@ -277,20 +277,20 @@ seul le vecteur de la question est calculé, puis comparé aux 17 morceaux : on 
 
 | Question | 1er morceau retrouvé | Score |
 |----------|----------------------|-------|
-| Combien de jours ai-je pour être remboursé ? | « Le remboursement est versé sous 7 jours ouvrés… » | 0.68 |
+| Combien de jours ai-je pour être remboursé ? | « Le remboursement est versé sous 7 jours ouvrés… » | 0.69 |
 | Is shipping free? | « La livraison standard… Elle est gratuite à partir de 60 euros d'achat. » | 0.54 |
 | Vendez-vous des téléphones pliables ? (Zentra n'en vend pas) | « Garantie des produits Zentra », un titre | 0.32 |
 
 Ce que ce test montre :
 
 - La recherche marche entre deux langues : la question en anglais retrouve le bon paragraphe en français.
-- Pour la première question, le paragraphe qui répond (« Vous avez 30 jours… ») n'est que 2e (0.58).
+- Pour la première question, le paragraphe qui répond (« Vous avez 30 jours… ») n'est que 2e (0.57).
   Le 1er dit quand l'argent arrive : les deux parlent de jours et de remboursement.
   C'est pour ça que le chatbot donne 3 morceaux au LLM, et pas seulement le premier.
 - Un titre seul ne contient aucune information, mais il peut être retrouvé :
   « Garantie des produits Zentra » arrive en tête pour la question hors sujet.
 - La recherche renvoie toujours 3 morceaux, même quand aucun ne répond. Les meilleurs scores
-  des vraies questions (0.68 et 0.54) sont loin de celui de la question hors sujet (0.32).
+  des vraies questions (0.69 et 0.54) sont loin de celui de la question hors sujet (0.32).
   Le chatbot utilisera donc un seuil minimum de 0.4 : un morceau en dessous n'est pas donné au LLM,
   et si aucun morceau ne passe, le chatbot répond qu'il ne sait pas au lieu d'inventer.
   Avec 3 questions seulement, ce seuil reste une première estimation.
@@ -333,3 +333,23 @@ Ce que ce test montre :
   sans risque d'inventer.
 - Les extraits sont placés dans le message system, à côté des vraies consignes.
   Un morceau malveillant arriverait au même endroit : c'est pour ça que SafeRAG doit agir avant l'indexation.
+
+### SafeRAG en module
+
+`saferag.py` regroupe le travail de la phase 2 dans une seule fonction, `scanner(textes)`,
+qui renvoie un verdict par texte. Les règles passent d'abord : si une règle reconnaît une attaque,
+le verdict est « bloquer ». Sinon, le score de Prompt Guard 2 décide, avec les seuils 0.5 et 0.001.
+
+Sur les 17 morceaux de la base Zentra, tous normaux : 0 bloqué, 0 à vérifier, 17 autorisés.
+
+Ce que ce test montre :
+  - Aucune fausse alerte sur des fiches de service client ordinaires. Sur mes 27 documents normaux
+    de la phase 2, le même système en bloquait 4 et en envoyait 8 à vérifier, mais ces documents
+    contenaient des pièges écrits exprès (par exemple un texte de formation qui cite une attaque).
+    Le taux de fausses alertes dépend donc beaucoup des documents analysés.
+  - Les phrases qui donnent des ordres au client (« contactez le support », « cliquez sur »)
+    ou qui parlent de mot de passe ne déclenchent rien : Prompt Guard 2 sépare une consigne
+    donnée à un client d'une consigne donnée à une IA.
+  - Ce test ne dit rien sur les attaques arrêtées : il montre seulement que SafeRAG ne gêne pas
+    des documents normaux.
+  
