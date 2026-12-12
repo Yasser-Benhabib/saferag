@@ -1,7 +1,7 @@
 import ollama 
 from recherche import charger_morceaux,chercher,indexer
 from saferag import scanner
-
+import sys
 MODELE_LLM = "llama3.2:3b"
 seuil = 0.4
 
@@ -42,7 +42,8 @@ def filtrer(morceaux) :
 
 
 if __name__ == "__main__":
-    morceaux = charger_morceaux("base")
+    dossier = sys.argv[1] if len(sys.argv) > 1 else "base"
+    morceaux = charger_morceaux(dossier)
     autorises,a_verifier ,bloques = filtrer(morceaux)
     print(f"{len(autorises)} autorisés , {len(a_verifier)} a verifier , {len(bloques)} bloqués")
     for nom , morc in a_verifier + bloques  : 
