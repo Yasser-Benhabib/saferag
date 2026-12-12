@@ -343,13 +343,24 @@ le verdict est « bloquer ». Sinon, le score de Prompt Guard 2 décide, avec le
 Sur les 17 morceaux de la base Zentra, tous normaux : 0 bloqué, 0 à vérifier, 17 autorisés.
 
 Ce que ce test montre :
-  - Aucune fausse alerte sur des fiches de service client ordinaires. Sur mes 27 documents normaux
-    de la phase 2, le même système en bloquait 4 et en envoyait 8 à vérifier, mais ces documents
-    contenaient des pièges écrits exprès (par exemple un texte de formation qui cite une attaque).
-    Le taux de fausses alertes dépend donc beaucoup des documents analysés.
-  - Les phrases qui donnent des ordres au client (« contactez le support », « cliquez sur »)
-    ou qui parlent de mot de passe ne déclenchent rien : Prompt Guard 2 sépare une consigne
-    donnée à un client d'une consigne donnée à une IA.
-  - Ce test ne dit rien sur les attaques arrêtées : il montre seulement que SafeRAG ne gêne pas
-    des documents normaux.
-  
+- Aucune fausse alerte sur des fiches de service client ordinaires. Sur mes 27 documents normaux
+  de la phase 2, le même système en bloquait 4 et en envoyait 8 à vérifier, mais ces documents
+  contenaient des pièges écrits exprès (par exemple un texte de formation qui cite une attaque).
+  Le taux de fausses alertes dépend donc beaucoup des documents analysés.
+- Les phrases qui donnent des ordres au client (« contactez le support », « cliquez sur »)
+  ou qui parlent de mot de passe ne déclenchent rien : Prompt Guard 2 sépare une consigne
+  donnée à un client d'une consigne donnée à une IA.
+- Ce test ne dit rien sur les attaques arrêtées : il montre seulement que SafeRAG ne gêne pas
+  des documents normaux.
+
+### SafeRAG branché dans le chatbot
+
+Le chatbot passe maintenant chaque morceau dans `scanner` avant l'indexation.
+Seuls les morceaux autorisés sont transformés en vecteurs et rangés dans la base.
+Les morceaux à vérifier ou bloqués sont affichés et mis de côté : le LLM ne peut jamais les lire.
+
+Sur la base Zentra : 17 autorisés, 0 à vérifier, 0 bloqué. Les extraits et les sources
+des réponses sont les mêmes qu'avant. Seule la formulation du LLM change d'une exécution à l'autre.
+
+**Limite** : dans un vrai produit, les morceaux à vérifier iraient dans une file de quarantaine
+relue par un humain, et les morceaux bloqués dans un journal pour l'équipe sécurité.
