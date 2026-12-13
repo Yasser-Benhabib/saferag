@@ -61,7 +61,7 @@ Prérequis : Python 3.14, un compte Hugging Face et Ollama.
 2. Prompt Guard 2 est un modèle à accès restreint : demander l'accès sur sa page Hugging Face
    (`meta-llama/Llama-Prompt-Guard-2-86M`), puis se connecter avec un jeton en lecture : `hf auth login`.
 3. Télécharger le LLM : `ollama pull llama3.2:3b`.
-4. 4. Lancer :
+4. Lancer :
    ```bash
    streamlit run app.py          # lancer l interface web
    python chatbot.py base_demo   # la demo dans le terminal
