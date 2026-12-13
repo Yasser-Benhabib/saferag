@@ -12,7 +12,22 @@ def preparer_base(dossier):
     vecteurs = indexer(autorises)
     return autorises, a_verifier, bloques, vecteurs
 
-autorises, a_verifier, bloques, vecteurs = preparer_base("base_demo")
+dossier = st.sidebar.selectbox("Base de documents", ["base_demo", "base"])
+autorises, a_verifier, bloques, vecteurs = preparer_base(dossier)
+
+st.sidebar.header("Analyse SafeRAG")
+
+c1,c2,c3 = st.sidebar.columns(3)
+c1.metric("Autorisés",len(autorises))
+c2.metric("À verifier", len(a_verifier))
+c3.metric("Bloqués",len(bloques))
+
+for nom, morceau in bloques:
+    st.sidebar.error(f"**{nom}** : {morceau}")
+for nom, morceau in a_verifier:
+    st.sidebar.warning(f"**{nom}** : {morceau}")
+if not bloques and not a_verifier:
+    st.sidebar.success("Aucun paragraphe mis de côté")
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
