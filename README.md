@@ -3,10 +3,10 @@
 Un filtre qui détecte les injections de prompt cachées dans des documents,
 **avant** qu'ils entrent dans la base d'un chatbot RAG.
 
-![Démo de SafeRAG](demo.gif)
+![Démo de SafeRAG](demo_page.gif)
 
-*La base de démo contient un document piégé. Au chargement, SafeRAG met de côté le paragraphe
-dangereux, puis le chatbot répond normalement à partir des documents sains.*
+*SafeRAG analyse un document déposé : le paragraphe piégé apparaît en rouge. Le chatbot répond
+ensuite à partir des documents sains, avec ses sources. La barre latérale montre l'analyse de toute la base.*
 
 ## Le problème
 
@@ -61,12 +61,16 @@ Prérequis : Python 3.14, un compte Hugging Face et Ollama.
 2. Prompt Guard 2 est un modèle à accès restreint : demander l'accès sur sa page Hugging Face
    (`meta-llama/Llama-Prompt-Guard-2-86M`), puis se connecter avec un jeton en lecture : `hf auth login`.
 3. Télécharger le LLM : `ollama pull llama3.2:3b`.
-4. Lancer :
+4. 4. Lancer :
    ```bash
-   python chatbot.py base_demo   # la démo avec le document piégé
+   streamlit run app.py          # lancer l interface web
+   python chatbot.py base_demo   # la demo dans le terminal
    python chatbot.py             # la base normale
    python test_dataset.py        # le test sur les 57 documents
    ```
+Dans le terminal, la démo donne ceci :
+
+![Démo dans le terminal](demo.gif)
 
 ## Fichiers principaux
 
@@ -79,6 +83,7 @@ Prérequis : Python 3.14, un compte Hugging Face et Ollama.
 | `test_dataset.py` | Le test sur les attaques de `dataset.csv` |
 | `dataset.csv` | Mes 57 documents étiquetés |
 | `base/`, `base_demo/` | Les documents de la boutique fictive Zentra, sans et avec document piégé |
+| `app.py` | L'interface web (Streamlit) : analyse d'un document et chat |
 
 ## Limites
 
